@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --fuente_1: "Pacifico", cursive;
+  --fuente_2: "Patrick Hand", cursive;
+}
+
+body{
+  background-color: #fff0f3;
+}
+
+.vista{
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+}
+
+.titulo {
+  font-family: var(--fuente_2);
+  font-weight: 400;
+  font-size: 70px;
+  padding: 40px 50px;
+  color: #d2303d;
+  font-weight: bold;
+  animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.05); }
+}
+
+
+
+.grid_cartas{
+  display: grid;
+  grid-template-areas: "uno dos tres";
+  grid-template-columns: repeat(3, 1fr);
+  grid-row: auto;
+  gap: 60px;
+}
+
+.contenedor_tiempo{
+  display: grid;
+  grid-template-areas: "anio mes dia";
+  grid-template-columns: repeat(3, 1fr);
+  grid-row: auto;
+  gap: 30px;
+  margin-bottom: 40px;
+  place-items: center;
+}
+
+.anios{
+  grid-area: anio;
+}
+
+.mes{
+  grid-area: mes;
+}
+
+.dia{
+  grid-area: dia;
+}
+
+.anios,.mes,.dia{
+  cursor: pointer;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f08484, #eecd84);
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.anios:hover,.mes:hover,.dia:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.carta_uno{
+  grid-area: uno;
+}
+
+.carta_dos{
+  grid-area: dos;
+}
+
+.carta_tres{
+  grid-area: tres;
+}
+
+.carta_uno,.carta_dos,.carta_tres{
+  display: flex;
+  width: 325px;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  transition: 0.5s;
+  background: linear-gradient(135deg, #b92747, #feabad);
+  border-radius: 16px;
+  box-shadow: 10px 10px 10px rgba(109, 104, 117, 0.63); /* sombra gris púrpura */
+  color: #fff;
+  cursor: pointer;
+}
+
+
+
+.info__texto{
+  font-family: var(--fuente_2);
+  font-size: 50px;
+}
+
+.carta__imagen{
+  width: 230px;
+  height: 230px;
+  margin-bottom: 30px;
+}
+
+.carta__texto{
+  font-size: 30px;
+  font-family: var(--fuente_2);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.heart-background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: -1; /* para que quede detrás del contenido */
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  color: #c00000; /* rojo intenso */
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+.grid_cartas div:hover {
+  transform: scale(1.08); /* Agranda un poco la carta */
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media(max-width:1145px){
+  .grid_cartas{
+    display: grid;
+    grid-template-areas: 
+    "uno dos"
+    "tres tres";
+    grid-template-columns: repeat(2, 1fr);
+    grid-row: auto;
+    gap: 60px;
+    place-items: center;
+  }
+  .carta_tres{
+    margin-bottom: 60px;
+  }
+}
+
+@media(max-width:769px){
+  .grid_cartas{
+    display: grid;
+    grid-template-areas: 
+    "uno"
+    "dos"
+    "tres";
+    grid-template-columns: repeat(1, 1fr);
+    grid-row: auto;
+    gap: 60px;
+    place-items: center;
+  }
+  
+}
+
+@media(max-width:769px){
+  .contenedor_tiempo{
+    grid-template-areas: 
+    "anio mes"
+    "dia dia";
+    grid-template-columns: repeat(2, 1fr);
+    grid-row: auto;
+    margin-bottom: 40px;
+    place-items: center;
+  }
+}
+
+
+@media(max-width:470px){
+  .contenedor_tiempo{
+    grid-template-areas: 
+    "anio"
+    "mes"
+    "dia";
+    grid-template-columns: repeat(1, 1fr);
+    grid-row: auto;
+    margin-bottom: 40px;
+    place-items: center;
+  }
+}
